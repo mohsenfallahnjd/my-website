@@ -23,7 +23,15 @@ export const metadata: Metadata = {
     template: "%s | Mohsen Fallahnejad",
   },
   description,
-  keywords: ["Mohsen Fallahnejad", "Frontend Developer", "React", "Next.js", "TypeScript", "Web Development", "Portfolio"],
+  keywords: [
+    "Mohsen Fallahnejad",
+    "Frontend Developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Web Development",
+    "Portfolio",
+  ],
   authors: [{ name: "Mohsen Fallahnejad", url }],
   creator: "Mohsen Fallahnejad",
   alternates: { canonical: url },
@@ -41,11 +49,6 @@ export const metadata: Metadata = {
     title,
     description,
     creator: "@mohsenfallahnjd",
-  },
-  icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
   },
 };
 
