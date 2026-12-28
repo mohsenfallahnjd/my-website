@@ -46,8 +46,8 @@ export default async function Home() {
             Engineer<span>.</span>
           </h1>
           <p>
-            I'm Mohsen, a frontend team lead at MilliPay. I build fast, accessible interfaces with React, Next.js, and
-            TypeScript.
+            I'm <strong>Mohsen</strong>, a frontend team lead at MilliPay. I build fast, accessible interfaces with
+            React, Next.js, and TypeScript.
           </p>
           <div className="actions">
             <a className="primary" href="#projects">

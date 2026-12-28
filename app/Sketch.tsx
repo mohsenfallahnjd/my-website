@@ -3,11 +3,12 @@ import { Pause, Play, Shuffle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { geometry } from "./geometry";
 
-const shapes = ["Trefoil knot", "Twisted ring", "Cinquefoil knot"];
+const shapes = ["Trefoil knot", "Twisted ring", "Cinquefoil knot", "Möbius strip"];
 
 export default function Sketch() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const angle = useRef(0.32);
+  const orbit = useRef({ x: 0, y: 0 });
   const pointer = useRef({ x: 0, y: 0 });
   const tilt = useRef({ x: 0, y: 0 });
   const [index, setIndex] = useState(0);
@@ -32,8 +33,8 @@ export default function Sketch() {
       const s = Math.sin(angle.current),
         c = Math.cos(angle.current);
       const scale = Math.min(w / 7.7, h / 7.6);
-      const pitch = 0.49 - tilt.current.y * 0.55;
-      const yaw = tilt.current.x * 0.75;
+      const pitch = 0.49 + orbit.current.y - tilt.current.y * 0.55;
+      const yaw = orbit.current.x + tilt.current.x * 0.75;
       const sp = Math.sin(pitch),
         cp = Math.cos(pitch);
       const sy = Math.sin(yaw),
@@ -56,7 +57,38 @@ export default function Sketch() {
         ctx.stroke();
       }
     }
+    let drag: { id: number; x: number; y: number } | undefined;
+    function startDrag(event: PointerEvent) {
+      if (!el || event.button !== 0 || drag) {
+        return;
+      }
+      el.setPointerCapture(event.pointerId);
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+    function rotate(event: PointerEvent) {
+      if (!el || drag?.id !== event.pointerId) {
+        return;
+      }
+      orbit.current.x += ((event.clientX - drag.x) * 2 * Math.PI) / el.clientWidth;
+      orbit.current.y -= ((event.clientY - drag.y) * 2 * Math.PI) / el.clientHeight;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      draw();
+    }
+    function endDrag(event: PointerEvent) {
+      if (drag?.id === event.pointerId) {
+        drag = undefined;
+      }
+    }
+    el.addEventListener("pointerdown", startDrag);
+    el.addEventListener("pointermove", rotate);
+    el.addEventListener("lostpointercapture", endDrag);
     function animate(now: number) {
+      if (drag) {
+        last = now;
+        frame = requestAnimationFrame(animate);
+        return;
+      }
       if (now - last >= 32) {
         const dt = Math.min(now - last, 60);
         const ease = 1 - Math.exp(-dt / 145);
@@ -79,6 +111,9 @@ export default function Sketch() {
       frame = requestAnimationFrame(animate);
     }
     return () => {
+      el.removeEventListener("pointerdown", startDrag);
+      el.removeEventListener("pointermove", rotate);
+      el.removeEventListener("lostpointercapture", endDrag);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
@@ -88,8 +123,9 @@ export default function Sketch() {
       <canvas
         ref={canvas}
         aria-label={shapes[index]}
+        title="Drag to rotate 360°"
         onPointerMove={(event) => {
-          if (event.pointerType === "touch") {
+          if (event.buttons || event.pointerType === "touch") {
             return;
           }
           const rect = event.currentTarget.getBoundingClientRect();

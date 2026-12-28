@@ -161,9 +161,14 @@ figure {
   min-width: 0;
 }
 canvas {
+  cursor: grab;
+  touch-action: none;
   display: block;
   width: 100%;
   aspect-ratio: 1.22;
+}
+canvas:active {
+  cursor: grabbing;
 }
 figcaption {
   justify-content: center;
