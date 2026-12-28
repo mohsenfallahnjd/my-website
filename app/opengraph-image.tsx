@@ -1,49 +1,75 @@
 import { ImageResponse } from "next/og";
+import { geometry } from "./geometry";
 
-export const alt = "Mohsen Fallahnejad — Frontend Developer";
+export const alt = "Mohsen Fallahnejad — Frontend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+function Knot() {
+  const s = Math.sin(0.35),
+    c = Math.cos(0.35);
+  const depth = ({ center: [x, y, z] }: ReturnType<typeof geometry>[number]) => 0.47 * (x * s + y * c) + 0.883 * z;
+  return (
+    <svg width="520" height="520" viewBox="0 0 520 520" aria-hidden="true">
+      {geometry(0)
+        .sort((a, b) => depth(a) - depth(b))
+        .map(({ center, ring }) => {
+          const points = ring.map(([x, y, z]) =>
+            [
+              (260 + 68 * (x * c - y * s)).toFixed(1),
+              (260 + 68 * (0.883 * (x * s + y * c) - 0.47 * z)).toFixed(1),
+            ].join(",")
+          );
+          return (
+            <path
+              key={center.join()}
+              d={"M" + points.join("L") + "Z"}
+              stroke="#244fff"
+              strokeWidth="1.6"
+              fill="white"
+            />
+          );
+        })}
+    </svg>
+  );
+}
 export default function Image() {
   return new ImageResponse(
     <div
       style={{
+        display: "flex",
+        background: "white",
         width: "100%",
         height: "100%",
-        padding: 80,
-        background: "#ffffff",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
+        color: "#121418",
+        alignItems: "center",
+        padding: "0 48px 0 72px",
       }}
     >
       <div
-        style={{
-          width: 72,
-          height: 72,
-          background: "#0000ff",
-          borderRadius: 12,
-          color: "#ffffff",
-          fontSize: 32,
-          fontWeight: 900,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        style={{ display: "flex", flexDirection: "column", width: 560, height: 490, justifyContent: "space-between" }}
       >
-        MF
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 88, fontWeight: 900, letterSpacing: "-0.03em", color: "#0000ff" }}>
-          Mohsen Fallahnejad
+        <div style={{ display: "flex", fontSize: 35, letterSpacing: "-0.04em" }}>Mohsen Fallahnejad</div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 112,
+            fontWeight: 800,
+            lineHeight: 1,
+            letterSpacing: "-0.065em",
+          }}
+        >
+          <div>Frontend</div>
+          <div style={{ display: "flex", alignItems: "flex-end" }}>
+            Engineer
+            <span style={{ width: 16, height: 16, marginLeft: 8, marginBottom: 16, background: "#244fff" }} />
+          </div>
         </div>
-        <div style={{ marginTop: 12, fontSize: 44, color: "#0f172a" }}>Frontend Developer</div>
-        <div style={{ marginTop: 24, fontSize: 30, color: "#475569" }}>
-          I build clean, fast web products. React, Next.js, TypeScript.
-        </div>
+        <div style={{ display: "flex", fontSize: 28, color: "#244fff" }}>themohsen.me</div>
       </div>
-      <div style={{ fontSize: 26, color: "#475569" }}>themohsen.me</div>
+      <Knot />
     </div>,
-    { ...size }
+    size
   );
 }

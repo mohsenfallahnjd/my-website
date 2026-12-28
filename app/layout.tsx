@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { ThemeProvider } from "@/theme";
+import { description, title, url } from "./profile";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { font } from "@/theme/theme";
+
+const font = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  weight: "100 900",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -12,11 +17,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const title = "Mohsen Fallahnejad — Frontend Developer";
-const description = "I build clean, fast web products. React, Next.js, TypeScript. Open to work.";
-const url = "https://themohsen.me";
-
 export const metadata: Metadata = {
+  icons: { apple: "/apple-touch-icon.png" },
   metadataBase: new URL(url),
   title: {
     default: title,
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Mohsen Fallahnejad",
-    "Frontend Developer",
+    "Frontend Engineer",
     "React",
     "Next.js",
     "TypeScript",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Mohsen Fallahnejad", url }],
   creator: "Mohsen Fallahnejad",
   alternates: { canonical: url },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    creator: "@mohsenfallahnjd",
+    creator: "@themohsenme",
   },
 };
 
@@ -56,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={font.className}>
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         <Analytics />
       </body>
     </html>
