@@ -3,7 +3,7 @@ import { blog, description, featured, github, linkedin, title, url } from "../pr
 
 export const dynamic = "force-static";
 
-export const revalidate = 259200;
+export const revalidate = 604800;
 export async function GET() {
   const articles = await latestArticles();
   return new Response(

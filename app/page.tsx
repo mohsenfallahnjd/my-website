@@ -12,7 +12,7 @@ function shortDate(date: string) {
   return year ? month.slice(0, 3) + " " + year : date;
 }
 
-export const revalidate = 259200;
+export const revalidate = 604800;
 export default async function Home() {
   const articles = await latestArticles();
   return (

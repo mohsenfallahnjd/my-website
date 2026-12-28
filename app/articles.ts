@@ -28,7 +28,7 @@ export function parseArticles(xml: string): Article[] {
 export async function latestArticles(): Promise<Article[]> {
   try {
     const response = await fetch(blog + "/rss.xml", {
-      next: { revalidate: 259200 },
+      next: { revalidate: 604800 },
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) {
